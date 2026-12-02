@@ -11,7 +11,10 @@ def df_to_graph(df, directed=False):
     else:
         edges = list(df[['source','target']].itertuples(index=False, name=None))
     G = nx.DiGraph() if directed else nx.Graph()
-    G.add_edges_from(edges)
+    if 'weight' in df.columns:
+        G.add_weighted_edges_from(edges)
+    else:
+        G.add_edges_from(edges)
     return G
 
 def clean_graph(G):
