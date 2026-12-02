@@ -9,7 +9,6 @@ import numpy as np
 def modularity_from_partition(G, partition_dict):
     # partition_dict: node -> community
     try:
-        import community as community_louvain
         # build partition list
         inv = {}
         for n,c in partition_dict.items():
@@ -28,6 +27,6 @@ def embedding_silhouette(embeddings, labels):
     nodes = list(embeddings.keys())
     X = np.vstack([embeddings[n] for n in nodes])
     y = [labels.get(int(n), -1) if isinstance(n, str) and n.isdigit() else labels.get(n, -1) for n in nodes]
-    if len(set(y)) <= 1:
+    if -1 in y or not 1 < len(set(y)) < len(y):
         return None
     return silhouette_score(X, y)
