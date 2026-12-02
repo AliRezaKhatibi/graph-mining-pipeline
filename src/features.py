@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 def degree_centrality(G):
-    return dict(G.degree())
+    return nx.degree_centrality(G)
 
 def betweenness_centrality(G, k=None):
     return nx.betweenness_centrality(G, k=k)

@@ -37,7 +37,22 @@ def download_snap_email_eu_core(dest_dir=None, timeout=30):
 
 def load_edge_list(path=None, directed=False, comment_prefix="#"):
     path = Path(path or (DEFAULT_RAW / "email-Eu-core-sample.csv"))
-    df = pd.read_csv(path, comment=comment_prefix, header=None, names=["source","target"]) if path.suffix in [".csv",".txt"] else pd.read_csv(path)
+    # SNAP text files are whitespace-delimited; bundled CSV files use commas.
+    sep = "," if path.suffix.lower() == ".csv" else r"\s+"
+    df = pd.read_csv(path, sep=sep, comment=comment_prefix, header=None, dtype=str)
+    if len(df.columns) not in (2, 3):
+        raise ValueError("Expected source, target and optional weight")
+    if len(df) and list(df.iloc[0, :2]) == ["source", "target"]:
+        df = df.iloc[1:].reset_index(drop=True)
+    df.columns = ["source", "target"] + (["weight"] if len(df.columns) == 3 else [])
+    if df.isna().any().any():
+        raise ValueError("Incomplete edge list")
+    for col in ("source", "target"):
+        numeric = pd.to_numeric(df[col], errors="coerce")
+        if numeric.notna().all():
+            df[col] = numeric
+    if "weight" in df:
+        df["weight"] = pd.to_numeric(df["weight"], errors="raise")
     return df
 
 if __name__ == "__main__":
