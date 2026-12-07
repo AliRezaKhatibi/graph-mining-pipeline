@@ -1,7 +1,9 @@
 # Datasets and reproducibility
 
 ## Bundled data
-The original small email-Eu-core CSV is preserved. It is not the full dataset and must not be used to claim full-dataset metrics.
+The [bundled sample](../data/raw/email-Eu-core-sample.csv) contains 10 distinct node labels and 11 directed edges, with no explicit node-only rows. It is not the full dataset and must not be used to claim full-dataset metrics.
+
+The file contains comment lines beginning with `#`, followed by comma-separated source/target pairs. The current reader also accepts whitespace-separated rows, an optional `source,target` header, and an optional nonnegative weight. For an offline smoke example, load the bundled path with `read_edges(..., directed=True)` and check that `number_of_nodes()` is 10 and `number_of_edges()` is 11. These counts are derived from the tracked file, not a full-dataset benchmark.
 
 ## Official SNAP source
 https://snap.stanford.edu/data/email-Eu-core.html lists the directed graph with 1,005 vertices, 25,571 edges and 42 departmental communities. An edge indicates at least one email from sender to recipient. Use the original downloader to retrieve the official whitespace-separated file. Cite the source and inspect its usage terms before redistributing.
